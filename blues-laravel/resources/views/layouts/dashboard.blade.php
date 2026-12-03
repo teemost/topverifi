@@ -210,7 +210,7 @@
 
     @php $xmasOn = \App\Models\Setting::christmasActive(); @endphp
 @if($xmasOn)
-<div class="xmas-strip">🎄 <strong>10% OFF every purchase</strong>, applied automatically — TopVerifi Christmas Special 🎁 @guest <a href="{{ route('register') }}">Claim it now</a> @endguest</div>
+<div class="xmas-strip">🎄 @if(\App\Models\Setting::christmasDiscountPercent() > 0)<strong>{{ rtrim(rtrim(number_format(\App\Models\Setting::christmasDiscountPercent(), 1), '0'), '.') }}% OFF every purchase</strong>, applied automatically — @endif TopVerifi Christmas Special 🎁 @guest <a href="{{ route('register') }}">Claim it now</a> @endguest</div>
 @endif
     <main class="flex-1 p-4 lg:p-8">
         @if(session('success'))

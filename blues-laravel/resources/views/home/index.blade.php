@@ -117,7 +117,7 @@
             <div class="text-center lg:text-left">
                 <a href="{{ route('register') }}" class="xmas-ribbon inline-flex items-center gap-2 mb-7">
                     <span class="text-xl">🎀</span>
-                    <span><strong>Unwrap 10% OFF:</strong> Christmas Special</span>
+                    <span>@if(\App\Models\Setting::christmasDiscountPercent() > 0)<strong>Unwrap {{ rtrim(rtrim(number_format(\App\Models\Setting::christmasDiscountPercent(), 1), '0'), '.') }}% OFF:</strong> @endif Christmas Special</span>
                     <span class="text-xl">🎄</span>
                 </a>
                 <h1 class="text-5xl sm:text-6xl xl:text-7xl font-black !text-white mb-6 leading-[1.02] tracking-tight drop-shadow-lg lg:whitespace-nowrap">

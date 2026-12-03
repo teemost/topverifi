@@ -184,7 +184,11 @@ class VirtualNumberController extends Controller
         }
 
         $wallet     = Wallet::firstOrCreate(['user_id' => auth()->id()], ['balance' => 0]);
-        $apiCost    = (float) ($request->price ?? 0);
+        // Never trust the price sent by the browser: look it up from the provider.
+        $apiCost    = $this->resolveServerPrice($request->provider, (string) ($request->country ?? ''), (string) $request->service_id);
+        if ($apiCost === null || $apiCost <= 0) {
+            return back()->with('error', 'Could not confirm the price for this number. Please refresh and try again.');
+        }
         $commType   = Setting::get('vn_commission_type', 'flat');
         $commValue  = (float) Setting::get('vn_commission_value', '0');
         $commission = $commType === 'percent' ? round($apiCost * $commValue / 100, 2) : $commValue;
@@ -199,6 +203,31 @@ class VirtualNumberController extends Controller
             'herosms' => $this->orderHeroSms($request, $wallet, $cost),
             default   => $this->orderGrizzlySms($request, $wallet, $cost),
         };
+    }
+
+    /**
+     * Current provider price in NGN (before commission) for a service, using the
+     * same lookup that feeds the order page. Returns null if it cannot be found.
+     */
+    private function resolveServerPrice(string $provider, string $country, string $serviceId): ?float
+    {
+        try {
+            $resp = $this->getServices(new Request(['country' => $country, 'provider' => $provider]));
+            $json = $resp->getData(true);
+            if (empty($json['success']) || empty($json['data']) || !is_array($json['data'])) {
+                return null;
+            }
+            $usdToNgn = (float) Setting::get('usd_to_ngn_rate', '1600');
+            foreach ($json['data'] as $s) {
+                if ((string) ($s['serviceId'] ?? '') !== $serviceId) continue;
+                if (isset($s['cost_ngn'])) return (float) $s['cost_ngn'];
+                $usd = (float) ($s['cost_usd'] ?? $s['cost'] ?? 0);
+                return round($usd * $usdToNgn, 2);
+            }
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::error('VN resolveServerPrice: ' . $e->getMessage());
+        }
+        return null;
     }
 
     private function orderGrizzlySms(Request $request, Wallet $wallet, float $cost)

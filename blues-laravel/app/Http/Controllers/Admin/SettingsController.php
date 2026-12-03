@@ -53,6 +53,9 @@ class SettingsController extends Controller
             'bank_account_number'      => Setting::get('bank_account_number', ''),
             'bank_account_name'        => Setting::get('bank_account_name', ''),
             'google_site_verification' => Setting::get('google_site_verification', ''),
+            'christmas_theme_enabled'    => Setting::get('christmas_theme_enabled', '1'),
+            'christmas_discount_enabled' => Setting::get('christmas_discount_enabled', '1'),
+            'christmas_discount_percent' => Setting::get('christmas_discount_percent', '10'),
         ];
         return view('admin.settings', compact('settings'));
     }
@@ -99,6 +102,7 @@ class SettingsController extends Controller
             'bank_account_number'      => 'nullable|string|max:50',
             'bank_account_name'        => 'nullable|string|max:100',
             'google_site_verification' => 'nullable|string|max:200',
+            'christmas_discount_percent' => 'nullable|numeric|min:0|max:90',
         ]);
 
         $keys = [
@@ -118,6 +122,11 @@ class SettingsController extends Controller
 
         Setting::set('bank_transfer_enabled', $request->boolean('bank_transfer_enabled') ? '1' : '0');
         Setting::set('promo_banner_enabled', $request->boolean('promo_banner_enabled') ? '1' : '0');
+        if ($request->has('christmas_settings_present')) {
+            Setting::set('christmas_theme_enabled', $request->boolean('christmas_theme_enabled') ? '1' : '0');
+            Setting::set('christmas_discount_enabled', $request->boolean('christmas_discount_enabled') ? '1' : '0');
+            Setting::set('christmas_discount_percent', (string) ($request->input('christmas_discount_percent') ?: '10'));
+        }
         Setting::set('boosting_enabled', $request->boolean('boosting_enabled') ? '1' : '0');
         Setting::set('server1_enabled', $request->boolean('server1_enabled') ? '1' : '0');
         Setting::set('server2_enabled', $request->boolean('server2_enabled') ? '1' : '0');

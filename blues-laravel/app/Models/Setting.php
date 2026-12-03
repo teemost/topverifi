@@ -36,6 +36,7 @@ class Setting extends Model
     {
         if (!static::christmasActive()) return 0.0;
         try {
+            if (static::get('christmas_discount_enabled', '1') === '0') return 0.0;
             $pct = (float) static::get('christmas_discount_percent', '10');
         } catch (\Throwable $e) {
             $pct = 10.0;

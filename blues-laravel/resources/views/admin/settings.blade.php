@@ -510,6 +510,38 @@
         </div>
     </div>
 
+    {{-- Christmas Special --}}
+    <div class="bg-slate-800 border border-slate-700 rounded-xl p-6 mb-6">
+        <input type="hidden" name="christmas_settings_present" value="1">
+        <div class="flex items-center gap-3 mb-5">
+            <div class="w-9 h-9 rounded-lg bg-red-900/50 flex items-center justify-center text-lg">🎄</div>
+            <div>
+                <h3 class="text-white font-semibold">Christmas Special</h3>
+                <p class="text-xs text-slate-400">Runs Dec 1 to Jan 6 (Lagos time) and switches off by itself after that.</p>
+            </div>
+        </div>
+        <div class="space-y-4">
+            <label class="flex items-center justify-between gap-4 cursor-pointer">
+                <span>
+                    <span class="block text-sm text-white font-medium">Christmas theme</span>
+                    <span class="block text-xs text-slate-400 mt-0.5">Festive design, snow, countdown and banner on the site and user dashboard</span>
+                </span>
+                <input type="checkbox" name="christmas_theme_enabled" value="1" {{ ($settings['christmas_theme_enabled'] ?? '1') !== '0' ? 'checked' : '' }} class="w-5 h-5 accent-green-600 shrink-0">
+            </label>
+            <label class="flex items-center justify-between gap-4 cursor-pointer">
+                <span>
+                    <span class="block text-sm text-white font-medium">Christmas discount</span>
+                    <span class="block text-xs text-slate-400 mt-0.5">Takes the percentage below off every virtual number and boosting order automatically (needs the theme on)</span>
+                </span>
+                <input type="checkbox" name="christmas_discount_enabled" value="1" {{ ($settings['christmas_discount_enabled'] ?? '1') !== '0' ? 'checked' : '' }} class="w-5 h-5 accent-green-600 shrink-0">
+            </label>
+            <div>
+                <label class="block text-xs text-slate-400 mb-1.5">Discount (%)</label>
+                <input type="number" name="christmas_discount_percent" min="0" max="90" step="0.5" value="{{ $settings['christmas_discount_percent'] ?? '10' }}" class="w-full max-w-xs">
+            </div>
+        </div>
+    </div>
+
     {{-- Low Balance Alert --}}
     <div class="bg-slate-800 border border-slate-700 rounded-xl p-6 mb-6">
         <div class="flex items-center gap-3 mb-5">
