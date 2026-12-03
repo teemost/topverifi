@@ -56,13 +56,34 @@ class BoostingController extends Controller
             'category'     => 'nullable|string|max:255',
             'link'         => 'required|url|max:500',
             'quantity'     => 'required|integer|min:1',
-            'charge'       => 'required|numeric|min:0',
+            'charge'       => 'nullable|numeric',
         ]);
 
         $user = Auth::user();
         $wallet = Wallet::where('user_id', $user->id)->first();
+        // Server-side price: JAP rate is USD per 1000 units
+        try {
+            $svcList = (new JapService())->getServices();
+        } catch (\Exception $e) {
+            return back()->with('error', 'Could not load service price. Please try again.');
+        }
+        $svc = collect($svcList)->firstWhere('service', $request->service_id);
+        if (!$svc) {
+            return back()->with('error', 'Service not found.');
+        }
+        $qty = (int) $request->quantity;
+        if ($qty < (int) ($svc['min'] ?? 1) || $qty > (int) ($svc['max'] ?? PHP_INT_MAX)) {
+            return back()->with('error', 'Quantity is outside the allowed min/max for this service.');
+        }
+        $fx        = (float) Setting::get('usd_to_ngn_rate', 1600);
+        $markup    = (float) Setting::get('boosting_markup_percent', 20);
+        $ratePer1k = (float) ($svc['rate'] ?? 0) * $fx * (1 + $markup / 100);
+        $charge    = round(($qty / 1000) * $ratePer1k, 2);
+        if ($charge <= 0) {
+            return back()->with('error', 'This service is unavailable right now.');
+        }
 
-        if (!$wallet || $wallet->balance < $request->charge) {
+        if (!$wallet || $wallet->balance < $charge) {
             return back()->with('error', 'Insufficient wallet balance. Please top up your wallet.');
         }
 
@@ -80,13 +101,13 @@ class BoostingController extends Controller
                 );
             }
 
-            $wallet->balance -= $request->charge;
+            $wallet->balance -= $charge;
             $wallet->save();
 
             WalletTransaction::create([
                 'user_id'     => $user->id,
                 'type'        => 'debit',
-                'amount'      => $request->charge,
+                'amount'      => $charge,
                 'description' => 'SMM Order: ' . $request->service_name,
                 'reference'   => 'SMM-' . ($japOrderId ?? uniqid()),
             ]);
@@ -99,7 +120,7 @@ class BoostingController extends Controller
                 'category'     => $request->category,
                 'link'         => $request->link,
                 'quantity'     => $request->quantity,
-                'charge'       => $request->charge,
+                'charge'       => $charge,
                 'status'       => $japOrderId ? 'pending' : 'pending',
             ]);
 

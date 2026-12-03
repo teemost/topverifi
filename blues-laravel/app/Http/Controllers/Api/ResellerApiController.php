@@ -49,10 +49,11 @@ class ResellerApiController extends Controller
             $jap  = new JapService();
             $raw  = $jap->getServices();
             $markup = (float) Setting::get('boosting_markup_percent', '0');
+                $fx     = (float) Setting::get('usd_to_ngn_rate', 1600);
 
-            $services = array_map(function ($s) use ($markup) {
+            $services = array_map(function ($s) use ($markup, $fx) {
                 $base  = (float) ($s['rate'] ?? 0);
-                $price = $markup > 0 ? round($base * (1 + $markup / 100), 4) : $base;
+                $price = round($base * $fx * (1 + $markup / 100), 4);
                 return [
                     'service_id'  => $s['service'] ?? $s['id'] ?? null,
                     'name'        => $s['name'] ?? '',
@@ -98,8 +99,9 @@ class ResellerApiController extends Controller
             }
 
             $markup = (float) Setting::get('boosting_markup_percent', '0');
+                $fx     = (float) Setting::get('usd_to_ngn_rate', 1600);
             $base   = (float) ($svc['rate'] ?? 0);
-            $rate   = $markup > 0 ? round($base * (1 + $markup / 100), 4) : $base;
+            $rate   = round($base * $fx * (1 + $markup / 100), 4);
             $charge = round(($validated['quantity'] / 1000) * $rate, 2);
         } catch (\Exception $e) {
             return response()->json(['error' => 'Could not calculate price. Try again.'], 502);
