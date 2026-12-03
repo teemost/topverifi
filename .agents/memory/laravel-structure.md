@@ -12,7 +12,7 @@ The Laravel app lives in the `blues-laravel/` subdirectory. All artisan commands
 - Replit: PostgreSQL (DATABASE_URL env var)
 - cPanel/production: MySQL — needs its own .env
 - Port: 5000 (configured in start.sh / .env)
-- Admin login: /adminlogin — credentials: admin@blues.com / admin123
+- Admin login: /adminlogin (credentials are not stored in the repo)
 
 ## How to apply
 - Always `cd blues-laravel` before running artisan, composer, or npm commands.

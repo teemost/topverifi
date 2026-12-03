@@ -35,7 +35,7 @@ bash deploy.sh
 ### Admin panel
 
 - URL: `/adminlogin`
-- Default credentials: `admin@blues.com` / `admin123`
+- Admin credentials are not stored in this repo. Ask the site owner.
 - API keys (Paystack, LogsPlug, etc.) are managed inside the admin panel under Settings — no need to set them in `.env`
 
 ## Project Structure
