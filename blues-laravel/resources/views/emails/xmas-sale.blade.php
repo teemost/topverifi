@@ -6,30 +6,19 @@
 <title>{{ $pct }}% OFF at {{ $siteName }}</title>
 </head>
 <body style="margin:0;padding:0;background:#0b1220;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;">
-<div style="max-width:560px;margin:0 auto;padding:32px 16px;">
+<div style="max-width:520px;margin:0 auto;padding:28px 16px;">
   <div style="background:#13213b;border-radius:16px;overflow:hidden;border:1px solid #1f3358;">
-    <div style="background:linear-gradient(135deg,#b91c1c,#166534);padding:32px 28px;text-align:center;">
-      <div style="font-size:34px;line-height:1;">🎄🎁❄️</div>
-      <p style="color:#fde68a;font-size:13px;font-weight:700;letter-spacing:1px;margin:14px 0 6px;text-transform:uppercase;">{{ $siteName }} Christmas Special</p>
-      <h1 style="color:#ffffff;font-size:30px;margin:0;font-weight:800;">{{ $pct }}% OFF every purchase</h1>
-      <p style="color:#fef3c7;font-size:14px;margin:10px 0 0;">Applied automatically at checkout. No code needed.</p>
+    <div style="background:linear-gradient(135deg,#b91c1c,#166534);padding:30px 24px;text-align:center;">
+      <div style="font-size:30px;line-height:1;">🎄🎁</div>
+      <h1 style="color:#ffffff;font-size:28px;margin:12px 0 0;font-weight:800;">{{ $pct }}% OFF everything</h1>
+      <p style="color:#fef3c7;font-size:14px;margin:8px 0 0;">{{ $siteName }} Christmas Special</p>
     </div>
-    <div style="padding:26px 28px 8px;">
-      <p style="color:#e2e8f0;font-size:15px;line-height:1.6;margin:0 0 14px;">Hi {{ $name }},</p>
-      <p style="color:#cbd5e1;font-size:15px;line-height:1.6;margin:0 0 18px;">Every virtual number and boosting order is {{ $pct }}% cheaper right now. <strong style="color:#fde68a;">{{ $daysLeft === 'Last day' ? 'Today is the last day' : $daysLeft . ' left' }}</strong> before the sale ends on January 6.</p>
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 20px;">
-        <tr><td style="padding:9px 0;border-bottom:1px solid #1f3358;color:#f1f5f9;font-size:14px;">📱 WhatsApp, Telegram, Google &amp; 100+ more numbers</td></tr>
-        <tr><td style="padding:9px 0;border-bottom:1px solid #1f3358;color:#f1f5f9;font-size:14px;">🚀 Followers, likes &amp; views for every platform</td></tr>
-        <tr><td style="padding:9px 0;color:#4ade80;font-size:14px;font-weight:700;">✔ {{ $pct }}% off taken off automatically at checkout</td></tr>
-      </table>
-      <div style="text-align:center;margin:6px 0 10px;">
-        <a href="{{ $shopUrl }}" style="display:inline-block;background:#16a34a;color:#ffffff;text-decoration:none;font-weight:700;font-size:15px;padding:13px 30px;border-radius:10px;">Shop now</a>
-      </div>
-      <p style="text-align:center;margin:8px 0 22px;"><a href="{{ $boostUrl }}" style="color:#38bdf8;font-size:13px;">Or boost your socials for less</a></p>
+    <div style="padding:24px;text-align:center;">
+      <p style="color:#e2e8f0;font-size:15px;line-height:1.6;margin:0 0 20px;">Hi {{ $name }}, enjoy {{ $pct }}% off every purchase until January 6. It's applied automatically at checkout.</p>
+      <a href="{{ $shopUrl }}" style="display:inline-block;background:#16a34a;color:#ffffff;text-decoration:none;font-weight:700;font-size:15px;padding:12px 30px;border-radius:10px;">Shop now</a>
     </div>
-    <div style="padding:16px 28px 24px;border-top:1px solid #1f3358;text-align:center;">
-      <p style="color:#64748b;font-size:12px;line-height:1.6;margin:0;">You're getting this because you have a {{ $siteName }} account with email updates on.<br>
-      <a href="{{ $unsubscribe }}" style="color:#94a3b8;">Unsubscribe</a> from these emails.</p>
+    <div style="padding:14px 24px 20px;border-top:1px solid #1f3358;text-align:center;">
+      <p style="color:#64748b;font-size:12px;margin:0;"><a href="{{ $unsubscribe }}" style="color:#94a3b8;">Unsubscribe</a></p>
     </div>
   </div>
 </div>

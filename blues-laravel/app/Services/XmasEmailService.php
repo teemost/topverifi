@@ -23,8 +23,8 @@ class XmasEmailService
         '🎄 {pct}% OFF everything at {site}, applied automatically',
         '🎁 Your Christmas discount is waiting: {pct}% off every number',
         '⏳ {days} left to save {pct}% at {site}',
-        '❄️ Cheaper WhatsApp & Telegram numbers this Christmas',
-        '🎅 {pct}% off boosting and virtual numbers, today only counts',
+        '❄️ {pct}% OFF at {site} this Christmas',
+        '🎅 Merry Christmas: {pct}% off every purchase',
         '✨ Don\'t miss {pct}% OFF before the sale ends',
         '🔔 Reminder: {pct}% off every purchase at {site}',
     ];
