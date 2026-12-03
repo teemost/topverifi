@@ -335,6 +335,7 @@ const PROVIDER        = 'herosms';
 const USD_TO_NGN      = {{ $usdToNgn }};
 const COMM_TYPE       = '{{ $commissionType }}';
 const COMM_VALUE      = {{ $commissionValue }};
+const XMAS_OFF = {{ \App\Models\Setting::christmasDiscountPercent() }};
 let allServices       = [];
 let walletBalance     = {{ $wallet->balance }};
 let countriesCache    = {};
@@ -549,7 +550,7 @@ function buildCard(s) {
     const name     = s.name ?? id;
     const apiPrice = parseFloat(s.apiPrice ?? 0);
     const comm     = calcCommission(apiPrice);
-    const total    = Math.round((apiPrice + comm) * 100) / 100;
+    const total    = Math.round((apiPrice + comm) * (1 - XMAS_OFF / 100) * 100) / 100;
     const stock    = parseInt(s.count ?? 0, 10);
     const color    = avatarColor(id);
     const initial  = (name[0] || '?').toUpperCase();
@@ -606,7 +607,7 @@ function showState(type, msg) {
 // ── Confirmation modal ────────────────────────────────────────────────────────
 function openModal(serviceId, serviceName, price, country, countryCode) {
     const comm  = calcCommission(price);
-    const total = Math.round((price + comm) * 100) / 100;
+    const total = Math.round((price + comm) * (1 - XMAS_OFF / 100) * 100) / 100;
 
     document.getElementById('modal-svc-name').textContent = serviceName;
     document.getElementById('modal-country').textContent  = country || 'All Countries';

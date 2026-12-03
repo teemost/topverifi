@@ -85,25 +85,26 @@ class MarketplaceController extends Controller
         $listing = Listing::where('is_active', true)->where('stock', '>', 0)->findOrFail($id);
         $user    = Auth::user();
         $wallet  = Wallet::firstOrCreate(['user_id' => $user->id], ['balance' => 0]);
+        $price   = \App\Models\Setting::xmasPrice($listing->price);
 
-        if ($wallet->balance < $listing->price) {
+        if ($wallet->balance < $price) {
             return back()->with('error', 'Insufficient wallet balance. Please top up your wallet.');
         }
 
-        $wallet->decrement('balance', $listing->price);
+        $wallet->decrement('balance', $price);
         $listing->decrement('stock');
 
         $purchase = Purchase::create([
             'user_id'       => $user->id,
             'listing_id'    => $listing->id,
-            'amount'        => $listing->price,
+            'amount'        => $price,
             'status'        => 'completed',
             'delivery_data' => $listing->login_details ?: null,
         ]);
 
         WalletTransaction::create([
             'user_id'     => $user->id,
-            'amount'      => -$listing->price,
+            'amount'      => -$price,
             'type'        => 'purchase',
             'reference'   => 'PUR-'.$purchase->id,
             'description' => 'Purchase: '.$listing->title,

@@ -31,6 +31,25 @@ class Setting extends Model
         return $active = ($now->month === 12) || ($now->month === 1 && $now->day <= 6);
     }
 
+    /** Christmas discount percent (default 10) while the Christmas theme is active, else 0. */
+    public static function christmasDiscountPercent(): float
+    {
+        if (!static::christmasActive()) return 0.0;
+        try {
+            $pct = (float) static::get('christmas_discount_percent', '10');
+        } catch (\Throwable $e) {
+            $pct = 10.0;
+        }
+        return max(0.0, min(90.0, $pct));
+    }
+
+    /** Apply the Christmas discount to a price. */
+    public static function xmasPrice($amount): float
+    {
+        $pct = static::christmasDiscountPercent();
+        return round((float) $amount * (1 - $pct / 100), 2);
+    }
+
     public static function set(string $key, $value): void
     {
         static::updateOrCreate(['key' => $key], ['value' => $value]);

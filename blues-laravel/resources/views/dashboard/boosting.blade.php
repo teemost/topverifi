@@ -80,7 +80,7 @@
                         <p class="text-xs text-slate-400 mt-0.5">Min: {{ number_format($svc['min']) }} &nbsp;|&nbsp; Max: {{ number_format($svc['max']) }}</p>
                     </div>
                     <div class="text-right shrink-0">
-                        <p class="text-brand font-bold text-sm">₦{{ number_format($svc['rate'] * \App\Models\Setting::get('usd_to_ngn_rate', 1600) * (1 + \App\Models\Setting::get('boosting_markup_percent', 20) / 100), 2) }}</p>
+                        <p class="text-brand font-bold text-sm">₦{{ number_format(\App\Models\Setting::xmasPrice($svc['rate'] * \App\Models\Setting::get('usd_to_ngn_rate', 1600) * (1 + \App\Models\Setting::get('boosting_markup_percent', 20) / 100)), 2) }}</p>
                         <p class="text-xs text-slate-500">per 1000</p>
                     </div>
                 </div>
@@ -168,6 +168,7 @@
 const walletBalance = {{ $wallet->balance }};
 const usdToNgn = {{ \App\Models\Setting::get('usd_to_ngn_rate', 1600) }};
 const markupPct = {{ \App\Models\Setting::get('boosting_markup_percent', 20) }};
+const XMAS_OFF = {{ \App\Models\Setting::christmasDiscountPercent() }};
 
 let selectedRate  = 0;
 let selectedMin   = 1;
@@ -179,7 +180,7 @@ function selectService(id, name, category, rateUsdPer1000, min, max) {
     document.getElementById('modal-category').value     = category;
     document.getElementById('modal-svc-name-display').textContent = name;
 
-    const rateNgn = (rateUsdPer1000 * usdToNgn) * (1 + markupPct / 100);
+    const rateNgn = (rateUsdPer1000 * usdToNgn) * (1 + markupPct / 100) * (1 - XMAS_OFF / 100);
     selectedRate = rateNgn;
     selectedMin  = min;
     selectedMax  = max;

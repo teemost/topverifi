@@ -78,7 +78,7 @@ class BoostingController extends Controller
         $fx        = (float) Setting::get('usd_to_ngn_rate', 1600);
         $markup    = (float) Setting::get('boosting_markup_percent', 20);
         $ratePer1k = (float) ($svc['rate'] ?? 0) * $fx * (1 + $markup / 100);
-        $charge    = round(($qty / 1000) * $ratePer1k, 2);
+        $charge    = Setting::xmasPrice(round(($qty / 1000) * $ratePer1k, 2));
         if ($charge <= 0) {
             return back()->with('error', 'This service is unavailable right now.');
         }

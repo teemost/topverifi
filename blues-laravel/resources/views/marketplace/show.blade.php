@@ -40,7 +40,8 @@
             <div class="bg-slate-800 border border-slate-700 rounded-xl p-5 mb-5">
                 <div class="flex items-center justify-between mb-3">
                     <span class="text-slate-400 text-sm">Price</span>
-                    <span class="text-3xl font-extrabold text-white">₦{{ number_format($listing->price, 2) }}</span>
+                    <span class="text-3xl font-extrabold text-white">₦{{ number_format(\App\Models\Setting::xmasPrice($listing->price), 2) }}</span>
+                    @if(\App\Models\Setting::christmasDiscountPercent() > 0)<span class="ml-2 text-slate-400 line-through text-lg">₦{{ number_format($listing->price, 2) }}</span> <span class="ml-1 text-xs font-bold text-green-400">🎄 {{ rtrim(rtrim(number_format(\App\Models\Setting::christmasDiscountPercent(), 1), '0'), '.') }}% OFF</span>@endif
                 </div>
                 <div class="flex items-center justify-between text-sm">
                     <span class="text-slate-400">Availability</span>
@@ -57,7 +58,7 @@
                     <form method="POST" action="{{ route('dashboard.marketplace.buy', $listing->id) }}" class="mb-3">
                         @csrf
                         <button type="submit" class="w-full bg-brand hover:bg-brand-dark text-white font-bold py-3.5 rounded-xl text-base transition-colors">
-                            Buy Now — ₦{{ number_format($listing->price, 2) }}
+                            Buy Now — ₦{{ number_format(\App\Models\Setting::xmasPrice($listing->price), 2) }}
                         </button>
                     </form>
                     <p class="text-xs text-slate-500 text-center">Deducted from your wallet balance. Delivery is instant.</p>
@@ -175,7 +176,7 @@
                 </div>
                 <div class="p-3">
                     <p class="text-white text-xs font-medium line-clamp-2 group-hover:text-brand transition-colors">{{ $item->title }}</p>
-                    <p class="text-brand font-bold text-sm mt-1">₦{{ number_format($item->price, 2) }}</p>
+                    <p class="text-brand font-bold text-sm mt-1">₦{{ number_format(\App\Models\Setting::xmasPrice($item->price), 2) }}</p>
                 </div>
             </a>
             @endforeach

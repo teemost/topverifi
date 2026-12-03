@@ -188,7 +188,7 @@ class VirtualNumberController extends Controller
         $commType   = Setting::get('vn_commission_type', 'flat');
         $commValue  = (float) Setting::get('vn_commission_value', '0');
         $commission = $commType === 'percent' ? round($apiCost * $commValue / 100, 2) : $commValue;
-        $cost       = round($apiCost + $commission, 2);
+        $cost       = Setting::xmasPrice(round($apiCost + $commission, 2));
 
         if ($cost > 0 && $wallet->balance < $cost) {
             return back()->with('error', 'Insufficient wallet balance. Please top up your wallet.');

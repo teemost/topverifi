@@ -404,6 +404,7 @@ let pollInterval     = null;
 let countriesCache   = {};  // code → { name, flag }
 const COMM_TYPE      = '{{ $commissionType }}';
 const COMM_VALUE     = {{ $commissionValue }};
+const XMAS_OFF = {{ \App\Models\Setting::christmasDiscountPercent() }};
 
 // ── Social-media service keywords ─────────────────────────────────────────────
 const SOCIAL_MEDIA_KEYWORDS = [
@@ -714,7 +715,7 @@ function buildCard(s, countryName, emoji) {
     const name       = s.name ?? id;
     const apiPrice   = parseFloat(s.apiPrice ?? 0);
     const commission = calcCommission(apiPrice);
-    const total      = Math.round((apiPrice + commission) * 100) / 100;
+    const total      = Math.round((apiPrice + commission) * (1 - XMAS_OFF / 100) * 100) / 100;
     const country    = s.country ?? countryName;
     const code       = s.countryCode ?? '';
     const stock      = parseInt(s.count ?? 0, 10);
@@ -801,7 +802,7 @@ function calcCommission(price) {
 
 function openModal(serviceId, serviceName, price, country, countryCode) {
     const commission = calcCommission(price);
-    const total      = Math.round((price + commission) * 100) / 100;
+    const total      = Math.round((price + commission) * (1 - XMAS_OFF / 100) * 100) / 100;
 
     document.getElementById('modal-svc-name').textContent = serviceName;
     document.getElementById('modal-country').textContent  = country;

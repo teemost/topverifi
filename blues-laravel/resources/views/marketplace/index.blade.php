@@ -82,7 +82,7 @@
                     @endif
                     <h3 class="font-semibold text-white text-sm mt-1 mb-1 line-clamp-2">{{ $listing->title }}</h3>
                     <p class="text-xs text-slate-400 mb-3">{{ $listing->stock }} in stock</p>
-                    <span class="text-2xl font-bold text-white block mb-4">₦{{ number_format($listing->price, 2) }}</span>
+                    <span class="text-2xl font-bold text-white block mb-4">₦{{ number_format(\App\Models\Setting::xmasPrice($listing->price), 2) }} @if(\App\Models\Setting::christmasDiscountPercent() > 0)<span class="text-sm text-slate-400 line-through font-normal">₦{{ number_format($listing->price, 2) }}</span>@endif</span>
 
                     <div class="mt-auto flex items-center gap-2">
                         @auth
@@ -97,10 +97,10 @@
                         @endauth
                         {{-- Direct buy: POST straight to checkout --}}
                         <form method="POST" action="{{ route('dashboard.marketplace.buy', $listing->id) }}" class="flex-1"
-                              onsubmit="return confirm('Buy {{ addslashes($listing->title) }} for ₦{{ number_format($listing->price, 2) }}?')">
+                              onsubmit="return confirm('Buy {{ addslashes($listing->title) }} for ₦{{ number_format(\App\Models\Setting::xmasPrice($listing->price), 2) }}?')">
                             @csrf
                             <button type="submit" class="w-full bg-brand hover:bg-brand-dark text-white text-sm font-semibold py-2 rounded-lg transition-colors">
-                                Buy Now — ₦{{ number_format($listing->price, 0) }}
+                                Buy Now — ₦{{ number_format(\App\Models\Setting::xmasPrice($listing->price), 0) }}
                             </button>
                         </form>
                     </div>
