@@ -115,7 +115,6 @@ class XmasEmailService
         $siteName    = Setting::get('site_name', 'TopVerifi');
         $fromAddress = Setting::get('mail_from_address', config('mail.from.address'));
         $fromName    = Setting::get('mail_from_name', $siteName);
-        $html        = self::render($user);
         $subject     = self::subject();
         $unsub       = self::unsubscribeUrl($user);
         $to          = $overrideEmail ?: $user->email;
@@ -127,7 +126,7 @@ class XmasEmailService
                . "You're receiving this because you have an account at {$siteName}. Unsubscribe: {$unsub}\n";
         $replyTo = Setting::get('support_email', '') ?: $fromAddress;
 
-        Mail::send(['html' => new \Illuminate\Support\HtmlString($html), 'raw' => $plain], [], function ($msg) use ($to, $user, $subject, $fromAddress, $fromName, $unsub, $replyTo) {
+        Mail::raw($plain, function ($msg) use ($to, $user, $subject, $fromAddress, $fromName, $unsub, $replyTo) {
             $msg->to($to, $user->name)->from($fromAddress, $fromName)->replyTo($replyTo, $fromName)->subject($subject);
             $headers = $msg->getSymfonyMessage()->getHeaders();
             $headers->addTextHeader('List-Unsubscribe', '<' . $unsub . '>');
