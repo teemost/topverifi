@@ -120,8 +120,14 @@ class XmasEmailService
         $unsub       = self::unsubscribeUrl($user);
         $to          = $overrideEmail ?: $user->email;
 
-        Mail::html($html, function ($msg) use ($to, $user, $subject, $fromAddress, $fromName, $unsub) {
-            $msg->to($to, $user->name)->from($fromAddress, $fromName)->subject($subject);
+        $plain = "Hi " . ($user->name ?: 'there') . ",\n\n"
+               . "Enjoy " . self::pctLabel() . "% off every purchase on {$siteName} until January 6. It's applied automatically at checkout.\n\n"
+               . "Shop now: " . route('dashboard.virtual-numbers') . "\n\n"
+               . "Unsubscribe: {$unsub}\n";
+        $replyTo = Setting::get('support_email', '') ?: $fromAddress;
+
+        Mail::send(['html' => new \Illuminate\Support\HtmlString($html), 'raw' => $plain], [], function ($msg) use ($to, $user, $subject, $fromAddress, $fromName, $unsub, $replyTo) {
+            $msg->to($to, $user->name)->from($fromAddress, $fromName)->replyTo($replyTo, $fromName)->subject($subject);
             $headers = $msg->getSymfonyMessage()->getHeaders();
             $headers->addTextHeader('List-Unsubscribe', '<' . $unsub . '>');
             $headers->addTextHeader('List-Unsubscribe-Post', 'List-Unsubscribe=One-Click');
