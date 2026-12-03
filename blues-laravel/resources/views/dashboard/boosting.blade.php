@@ -80,7 +80,11 @@
                         <p class="text-xs text-slate-400 mt-0.5">Min: {{ number_format($svc['min']) }} &nbsp;|&nbsp; Max: {{ number_format($svc['max']) }}</p>
                     </div>
                     <div class="text-right shrink-0">
-                        <p class="text-brand font-bold text-sm">₦{{ number_format(\App\Models\Setting::xmasPrice($svc['rate'] * \App\Models\Setting::get('usd_to_ngn_rate', 1600) * (1 + \App\Models\Setting::get('boosting_markup_percent', 20) / 100)), 2) }}</p>
+                        @php($fullRate = $svc['rate'] * \App\Models\Setting::get('usd_to_ngn_rate', 1600) * (1 + \App\Models\Setting::get('boosting_markup_percent', 20) / 100))
+                        @if(\App\Models\Setting::christmasDiscountPercent() > 0)
+                        <p class="text-[11px] text-slate-500 line-through">₦{{ number_format($fullRate, 2) }} <span class="no-underline inline-block text-[10px] font-bold text-white bg-red-600 rounded px-1">-{{ rtrim(rtrim(number_format(\App\Models\Setting::christmasDiscountPercent(), 1), '0'), '.') }}%</span></p>
+                        @endif
+                        <p class="text-brand font-bold text-sm">₦{{ number_format(\App\Models\Setting::xmasPrice($fullRate), 2) }}</p>
                         <p class="text-xs text-slate-500">per 1000</p>
                     </div>
                 </div>
@@ -185,7 +189,8 @@ function selectService(id, name, category, rateUsdPer1000, min, max) {
     selectedMin  = min;
     selectedMax  = max;
 
-    document.getElementById('modal-svc-rate-display').textContent = '₦' + rateNgn.toFixed(2) + ' per 1000';
+    const fullNgn = (rateUsdPer1000 * usdToNgn) * (1 + markupPct / 100);
+    document.getElementById('modal-svc-rate-display').innerHTML = (XMAS_OFF > 0 ? '<span class="line-through text-slate-500 mr-1">₦' + fullNgn.toFixed(2) + '</span>' : '') + '₦' + rateNgn.toFixed(2) + ' per 1000' + (XMAS_OFF > 0 ? ' (' + XMAS_OFF + '% off)' : '');
     document.getElementById('modal-qty-hint').textContent = 'Min: ' + min.toLocaleString() + ' / Max: ' + max.toLocaleString();
     document.getElementById('modal-quantity').min   = min;
     document.getElementById('modal-quantity').max   = max;
@@ -210,7 +215,8 @@ function updateTotal() {
     const total = (selectedRate / 1000) * qty;
     document.getElementById('summary-rate').textContent  = '₦' + selectedRate.toFixed(2);
     document.getElementById('summary-qty').textContent   = qty.toLocaleString();
-    document.getElementById('summary-total').textContent = '₦' + total.toFixed(2);
+    const fullTotal = total / (1 - XMAS_OFF / 100);
+    document.getElementById('summary-total').innerHTML = (XMAS_OFF > 0 ? '<span class="line-through text-slate-500 font-normal mr-1">₦' + fullTotal.toFixed(2) + '</span>' : '') + '₦' + total.toFixed(2);
     document.getElementById('modal-charge').value        = total.toFixed(2);
     document.getElementById('order-summary').classList.remove('hidden');
 

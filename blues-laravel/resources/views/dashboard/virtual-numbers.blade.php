@@ -753,7 +753,7 @@ function buildCard(s, countryName, emoji) {
 
         <!-- Price + Button -->
         <div class="flex-shrink-0 flex flex-col items-end gap-1.5">
-            <span class="text-brand font-bold text-sm tabular-nums">${priceStr}</span>
+            <span class="flex items-center gap-1">${XMAS_OFF > 0 && total > 0 ? `<span class="text-[11px] text-slate-500 line-through tabular-nums">₦${(apiPrice + commission).toLocaleString('en-NG',{maximumFractionDigits:0})}</span><span class="text-[10px] font-bold text-white bg-red-600 rounded px-1">-${XMAS_OFF}%</span>` : ''}<span class="text-brand font-bold text-sm tabular-nums">${priceStr}</span></span>
             <button onclick="openModalFromData(this)"
                 data-id="${escHtml(id)}"
                 data-name="${escHtml(name)}"
@@ -808,7 +808,7 @@ function openModal(serviceId, serviceName, price, country, countryCode) {
     document.getElementById('modal-country').textContent  = country;
 
     const priceEl = document.getElementById('modal-price');
-    priceEl.textContent = total > 0 ? '₦' + total.toLocaleString('en-NG', { minimumFractionDigits: 2 }) : 'Free';
+    priceEl.innerHTML = total > 0 ? (XMAS_OFF > 0 ? '<span class="text-sm text-slate-500 line-through font-normal mr-2">₦' + (price + commission).toLocaleString('en-NG', { minimumFractionDigits: 2 }) + '</span>' : '') + '₦' + total.toLocaleString('en-NG', { minimumFractionDigits: 2 }) + (XMAS_OFF > 0 ? ' <span class="text-[10px] font-bold text-white bg-red-600 rounded px-1 align-middle">-' + XMAS_OFF + '%</span>' : '') : 'Free';
 
     document.getElementById('modal-balance').textContent  = '₦' + walletBalance.toLocaleString('en-NG', { minimumFractionDigits: 2 });
 

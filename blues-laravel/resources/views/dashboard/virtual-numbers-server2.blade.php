@@ -578,7 +578,7 @@ function buildCard(s) {
             </div>
         </div>
         <div class="flex-shrink-0 flex flex-col items-end gap-1.5">
-            <span class="text-brand font-bold text-sm tabular-nums">${priceStr}</span>
+            <span class="flex items-center gap-1">${XMAS_OFF > 0 && total > 0 ? `<span class="text-[11px] text-slate-500 line-through tabular-nums">₦${(apiPrice + comm).toLocaleString('en-NG',{maximumFractionDigits:0})}</span><span class="text-[10px] font-bold text-white bg-red-600 rounded px-1">-${XMAS_OFF}%</span>` : ''}<span class="text-brand font-bold text-sm tabular-nums">${priceStr}</span></span>
             <button onclick="openModal('${escHtml(id)}','${escHtml(name)}',${apiPrice},'${escHtml(s.country||'')}','${escHtml(s.countryCode||'')}')"
                 class="rent-btn text-white text-[11px] font-bold px-3 py-1 rounded-lg flex items-center gap-1 whitespace-nowrap">
                 Buy
@@ -611,7 +611,8 @@ function openModal(serviceId, serviceName, price, country, countryCode) {
 
     document.getElementById('modal-svc-name').textContent = serviceName;
     document.getElementById('modal-country').textContent  = country || 'All Countries';
-    document.getElementById('modal-price').textContent    = total > 0 ? '₦' + total.toLocaleString('en-NG', {minimumFractionDigits: 2}) : 'Free';
+    const priceEl = document.getElementById('modal-price');
+    priceEl.innerHTML = total > 0 ? (XMAS_OFF > 0 ? '<span class="text-sm text-slate-500 line-through font-normal mr-2">₦' + (price + comm).toLocaleString('en-NG', { minimumFractionDigits: 2 }) + '</span>' : '') + '₦' + total.toLocaleString('en-NG', { minimumFractionDigits: 2 }) + (XMAS_OFF > 0 ? ' <span class="text-[10px] font-bold text-white bg-red-600 rounded px-1 align-middle">-' + XMAS_OFF + '%</span>' : '') : 'Free';
     document.getElementById('modal-balance').textContent  = '₦' + walletBalance.toLocaleString('en-NG', {minimumFractionDigits: 2});
 
     const warn = document.getElementById('modal-warn');
