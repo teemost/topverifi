@@ -21,7 +21,7 @@ class XmasEmailService
 
     private const SUBJECTS = [
         '🎄 {pct}% OFF everything at {site}, applied automatically',
-        '🎁 Your Christmas discount is waiting: {pct}% off every number',
+        '🎁 Your Christmas discount is waiting: {pct}% off every purchase',
         '⏳ {days} left to save {pct}% at {site}',
         '❄️ {pct}% OFF at {site} this Christmas',
         '🎅 Merry Christmas: {pct}% off every purchase',
