@@ -126,8 +126,12 @@ class XmasEmailService
                . "You're receiving this because you have an account at {$siteName}. Unsubscribe: {$unsub}\n";
         $replyTo = Setting::get('support_email', '') ?: $fromAddress;
 
-        Mail::raw($plain, function ($msg) use ($to, $user, $subject, $fromAddress, $fromName, $unsub, $replyTo) {
+        $html = self::render($user);
+
+        Mail::send([], [], function ($msg) use ($to, $user, $subject, $fromAddress, $fromName, $unsub, $replyTo, $html, $plain) {
             $msg->to($to, $user->name)->from($fromAddress, $fromName)->replyTo($replyTo, $fromName)->subject($subject);
+            $msg->html($html);
+            $msg->getSymfonyMessage()->text($plain);
             $headers = $msg->getSymfonyMessage()->getHeaders();
             $headers->addTextHeader('List-Unsubscribe', '<' . $unsub . '>');
             $headers->addTextHeader('List-Unsubscribe-Post', 'List-Unsubscribe=One-Click');
