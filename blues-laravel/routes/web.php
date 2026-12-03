@@ -174,6 +174,9 @@ Route::middleware(\App\Http\Middleware\AdminAuth::class)->prefix('admin')->name(
     Route::get('/settings',                     [SettingsController::class,          'index'])->name('settings');
     Route::post('/settings',                    [SettingsController::class,          'update'])->name('settings.update');
     Route::post('/settings/test-email',         [SettingsController::class,          'sendTestEmail'])->name('settings.test-email');
+    Route::get('/xmas-email/preview',           [\App\Http\Controllers\Admin\XmasEmailController::class, 'preview'])->name('xmas-email.preview');
+    Route::post('/xmas-email/approve',          [\App\Http\Controllers\Admin\XmasEmailController::class, 'approve'])->name('xmas-email.approve');
+    Route::post('/xmas-email/test',             [\App\Http\Controllers\Admin\XmasEmailController::class, 'test'])->name('xmas-email.test');
     Route::post('/settings/ping-sitemap',       [SettingsController::class,          'pingSitemap'])->name('settings.ping-sitemap');
 
     Route::get('/virtual-numbers',                              [VirtualNumberOrdersController::class, 'index'])->name('virtual-numbers');
@@ -200,3 +203,14 @@ Route::middleware(\App\Http\Middleware\AdminAuth::class)->prefix('admin')->name(
     Route::post('/profile/password', [AdminProfileController::class, 'updatePassword'])->name('profile.password');
     Route::get('/api/pending-count', [AdminProfileController::class, 'pendingCount'])->name('api.pending-count');
 });
+
+// ── One-click unsubscribe from promo emails (signed link) ─────────────────────
+Route::match(['get', 'post'], '/unsubscribe/{user}', function (\Illuminate\Http\Request $request, \App\Models\User $user) {
+    $user->update(['email_notifications' => false]);
+    if ($request->isMethod('post')) return response('', 200);
+    return response('<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unsubscribed</title></head>'
+        . '<body style="font-family:sans-serif;background:#0b1220;color:#e2e8f0;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0">'
+        . '<div style="text-align:center;padding:24px"><h1 style="font-size:22px">You\'re unsubscribed</h1>'
+        . '<p style="color:#94a3b8">You won\'t get promo emails from TopVerifi anymore. You can turn them back on in your profile.</p>'
+        . '<p><a href="' . url('/') . '" style="color:#38bdf8">Back to TopVerifi</a></p></div></body></html>');
+})->middleware(['signed', 'throttle:20,1'])->name('xmas.unsubscribe');

@@ -56,8 +56,16 @@ class SettingsController extends Controller
             'christmas_theme_enabled'    => Setting::get('christmas_theme_enabled', '1'),
             'christmas_discount_enabled' => Setting::get('christmas_discount_enabled', '1'),
             'christmas_discount_percent' => Setting::get('christmas_discount_percent', '10'),
+            'xmas_email_enabled'         => Setting::get('xmas_email_enabled', '0'),
+            'xmas_email_time'            => Setting::get('xmas_email_time', '10:00'),
+            'xmas_email_approved'        => Setting::get('xmas_email_approved', '0'),
+            'xmas_email_approved_at'     => Setting::get('xmas_email_approved_at', ''),
         ];
-        return view('admin.settings', compact('settings'));
+        $xmasEmailLog = \App\Services\XmasEmailService::log();
+        $xmasEmailRecipients = \App\Models\User::where('email_notifications', true)
+            ->where(function ($q) { $q->whereNull('status')->orWhere('status', 'active'); })
+            ->whereNotNull('email_verified_at')->count();
+        return view('admin.settings', compact('settings', 'xmasEmailLog', 'xmasEmailRecipients'));
     }
 
     public function update(Request $request)
@@ -103,6 +111,7 @@ class SettingsController extends Controller
             'bank_account_name'        => 'nullable|string|max:100',
             'google_site_verification' => 'nullable|string|max:200',
             'christmas_discount_percent' => 'nullable|numeric|min:0|max:90',
+            'xmas_email_time'            => ['nullable', 'regex:/^\d{2}:\d{2}$/'],
         ]);
 
         $keys = [
@@ -126,6 +135,8 @@ class SettingsController extends Controller
             Setting::set('christmas_theme_enabled', $request->boolean('christmas_theme_enabled') ? '1' : '0');
             Setting::set('christmas_discount_enabled', $request->boolean('christmas_discount_enabled') ? '1' : '0');
             Setting::set('christmas_discount_percent', (string) ($request->input('christmas_discount_percent') ?: '10'));
+            Setting::set('xmas_email_enabled', $request->boolean('xmas_email_enabled') ? '1' : '0');
+            Setting::set('xmas_email_time', (string) ($request->input('xmas_email_time') ?: '10:00'));
         }
         Setting::set('boosting_enabled', $request->boolean('boosting_enabled') ? '1' : '0');
         Setting::set('server1_enabled', $request->boolean('server1_enabled') ? '1' : '0');

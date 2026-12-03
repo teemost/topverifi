@@ -539,6 +539,38 @@
                 <label class="block text-xs text-slate-400 mb-1.5">Discount (%)</label>
                 <input type="number" name="christmas_discount_percent" min="0" max="90" step="0.5" value="{{ $settings['christmas_discount_percent'] ?? '10' }}" class="w-full max-w-xs">
             </div>
+            <div class="pt-4 mt-2 border-t border-slate-700 space-y-4">
+                <label class="flex items-center justify-between gap-4 cursor-pointer">
+                    <span>
+                        <span class="block text-sm text-white font-medium">Daily sale reminder email</span>
+                        <span class="block text-xs text-slate-400 mt-0.5">Emails {{ number_format($xmasEmailRecipients ?? 0) }} verified, opted-in user(s) once a day while the discount is on. Each email has an unsubscribe link.</span>
+                    </span>
+                    <input type="checkbox" name="xmas_email_enabled" value="1" {{ ($settings['xmas_email_enabled'] ?? '0') === '1' ? 'checked' : '' }} class="w-5 h-5 accent-green-600 shrink-0">
+                </label>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1.5">Send time (Lagos)</label>
+                    <input type="time" name="xmas_email_time" value="{{ $settings['xmas_email_time'] ?? '10:00' }}" class="w-full max-w-xs">
+                </div>
+                <div class="flex flex-wrap items-center gap-3 text-sm">
+                    <a href="{{ route('admin.xmas-email.preview') }}" target="_blank" class="px-3 py-2 rounded-lg bg-slate-700 text-white hover:bg-slate-600">Preview email</a>
+                    <button type="submit" form="xmas-test-form" class="px-3 py-2 rounded-lg bg-slate-700 text-white hover:bg-slate-600">Send test email to me</button>
+                    @if(($settings['xmas_email_approved'] ?? '0') === '1')
+                        <span class="text-green-400 text-xs">✔ Approved {{ $settings['xmas_email_approved_at'] ?? '' }}</span>
+                    @else
+                        <span class="text-yellow-400 text-xs">Not approved yet: open the preview and approve it, or nothing will send.</span>
+                    @endif
+                </div>
+                @if(!empty($xmasEmailLog))
+                <div>
+                    <p class="text-xs text-slate-400 mb-1.5">Send log</p>
+                    <div class="text-xs text-slate-300 space-y-1 max-h-40 overflow-y-auto">
+                        @foreach(array_slice($xmasEmailLog, 0, 10, true) as $day => $row)
+                        <div class="flex justify-between gap-4"><span>{{ $day }}</span><span>{{ $row['sent'] ?? 0 }} sent{{ !empty($row['failed']) ? ', ' . $row['failed'] . ' failed' : '' }}{{ empty($row['done']) ? ' (sending…)' : '' }}</span></div>
+                        @endforeach
+                    </div>
+                </div>
+                @endif
+            </div>
         </div>
     </div>
 
@@ -623,6 +655,7 @@
 
     <button type="submit" class="btn-primary px-8 py-3 text-base">Save All Settings</button>
 </form>
+<form id="xmas-test-form" method="POST" action="{{ route('admin.xmas-email.test') }}" class="hidden">@csrf</form>
 
 {{-- Test Email --}}
 <div class="max-w-2xl mt-4">
