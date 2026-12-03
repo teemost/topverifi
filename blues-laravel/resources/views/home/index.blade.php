@@ -64,6 +64,24 @@
 .feature-wrap:hover .feature-icon { transform:scale(1.15) rotate(-3deg); }
 
 .tg-glow { box-shadow:0 0 60px rgba(99,102,241,.25),0 0 0 1px rgba(99,102,241,.2); }
+/* ── Christmas edition ── */
+.xmas-hero { background: linear-gradient(115deg,#6d28d9 0%,#8b2fc9 35%,#b0287a 65%,#dc2626 100%); }
+.xmas-hero::after { content:''; position:absolute; inset:auto 0 0 0; height:180px; background:linear-gradient(to bottom,transparent,rgba(237,233,254,.35)); pointer-events:none; }
+.xmas-deco { position:absolute; pointer-events:none; animation:float-medium 6s ease-in-out infinite; z-index:1; opacity:.95; }
+.xmas-float { animation:float-medium 5s ease-in-out infinite; filter:drop-shadow(0 30px 40px rgba(60,0,60,.35)); }
+.xmas-sparkle { position:absolute; color:#fff; font-size:1.6rem; opacity:.9; animation:pulse-star 2.4s ease-in-out infinite; pointer-events:none; z-index:1; }
+.xmas-flake { position:absolute; color:rgba(255,255,255,.75); font-size:2.4rem; pointer-events:none; z-index:1; }
+.xmas-ornament { position:absolute; width:70px; height:70px; border-radius:9999px; background:radial-gradient(circle at 30% 30%,#e9d5ff,#a855f7 55%,#6b21a8); box-shadow:0 10px 25px rgba(0,0,0,.25); z-index:1; animation:float-medium 7s ease-in-out infinite; }
+@keyframes pulse-star { 0%,100%{transform:scale(1);opacity:.9} 50%{transform:scale(1.25);opacity:.6} }
+.xmas-ribbon { background:linear-gradient(90deg,#166534,#15803d); color:#fff !important; padding:.6rem 1.3rem; border-radius:.6rem; font-size:1.05rem; box-shadow:0 8px 20px rgba(0,0,0,.25),inset 0 0 0 2px rgba(250,204,21,.45); }
+.xmas-btn-red { background:linear-gradient(180deg,#ef4444,#b91c1c); box-shadow:0 10px 25px rgba(185,28,28,.45),inset 0 1px 0 rgba(255,255,255,.3); border:2px solid rgba(255,255,255,.25); }
+.xmas-steps { background:rgba(255,255,255,.97); backdrop-filter:blur(14px); box-shadow:0 25px 60px rgba(76,29,149,.25); border:1px solid rgba(255,255,255,.7); }
+.xmas-steps-title { color:#0f172a !important; }
+.xmas-steps-desc { color:#334155 !important; }
+.xmas-bauble { width:72px; height:72px; border-radius:9999px; position:relative; background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.65),var(--b) 45%,#3b0764 110%); box-shadow:0 10px 20px rgba(0,0,0,.25); display:flex; align-items:center; justify-content:center; }
+.xmas-bauble::before { content:''; position:absolute; top:-9px; left:50%; transform:translateX(-50%); width:18px; height:12px; border-radius:3px; background:linear-gradient(#fde68a,#ca8a04); }
+.xmas-bauble span { color:#fff; font-size:2.1rem; font-weight:900; text-shadow:0 2px 6px rgba(0,0,0,.3); }
+@media (prefers-reduced-motion: reduce) { .xmas-deco,.xmas-float,.xmas-sparkle,.xmas-ornament,
 </style>
 @endpush
 
@@ -81,54 +99,83 @@
 </div>
 @endif
 
-{{-- Hero --}}
-<section class="relative bg-slate-950 overflow-hidden pt-24 pb-32">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <div class="inline-flex items-center gap-2 bg-orange-500/10 border border-orange-500/20 rounded-full px-4 py-1.5 mb-8">
-            <span class="w-2 h-2 bg-brand rounded-full animate-pulse"></span>
-            <span class="text-orange-300 text-sm font-medium">#1 Digital Services Platform</span>
-        </div>
-        <h1 class="text-5xl sm:text-6xl lg:text-7xl font-black text-white mb-6 leading-none tracking-tight">
-            Grow Faster.<br>
-            <span class="shimmer-text">Verify Smarter.</span>
-        </h1>
-        <p class="text-slate-400 text-lg sm:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
-            Virtual phone numbers, social media boosting, and digital accounts — all from your secure TopVerifi wallet.
-        </p>
-        <div class="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="{{ route('register') }}" class="inline-flex items-center justify-center gap-2 bg-brand hover:bg-brand-dark text-white font-bold px-8 py-4 rounded-xl text-base transition-all hover:scale-105" style="animation:pulse-glow 3s ease-in-out infinite">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                Get Started Free
-            </a>
-            <a href="{{ route('services') }}" class="inline-flex items-center justify-center gap-2 border border-slate-600 hover:border-brand text-slate-300 hover:text-white font-semibold px-8 py-4 rounded-xl text-base transition-all">
-                View All Services →
-            </a>
-        </div>
+{{-- Hero (Christmas edition) --}}
+<section class="xmas-hero relative overflow-hidden pt-16 pb-40 sm:pt-20">
+    {{-- Floating decorations --}}
+    <img src="/images/xmas/gift.webp" alt="" aria-hidden="true" class="xmas-deco hidden sm:block" style="width:150px;top:40px;left:-40px;animation-delay:0s;transform:rotate(-14deg)">
+    <img src="/images/xmas/gift.webp" alt="" aria-hidden="true" class="xmas-deco hidden sm:block" style="width:120px;top:330px;left:-20px;animation-delay:1.2s;filter:blur(1px)">
+    <img src="/images/xmas/gift.webp" alt="" aria-hidden="true" class="xmas-deco hidden lg:block" style="width:120px;top:70px;right:-20px;animation-delay:.6s;transform:rotate(12deg)">
+    <span class="xmas-ornament hidden lg:block" style="top:300px;right:20px;"></span>
+    <span class="xmas-sparkle" style="top:250px;left:9%;">✦</span>
+    <span class="xmas-sparkle" style="top:360px;left:7%;font-size:2.2rem;color:#facc15">✦</span>
+    <span class="xmas-sparkle" style="top:120px;right:22%;">✦</span>
+    <span class="xmas-flake" style="top:330px;right:8%;">❄</span>
+    <span class="xmas-flake" style="bottom:120px;left:6%;">❄</span>
 
-        {{-- Trust badges --}}
-        <div class="flex flex-wrap justify-center gap-3 mt-10">
-            @foreach(['🔒 SSL Secured','⚡ Instant Delivery','💳 Fast Payments','💬 24/7 Support'] as $badge)
-            <span class="text-xs text-slate-400 bg-slate-800/60 border border-slate-700 px-3 py-1.5 rounded-full">{{ $badge }}</span>
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+            <div class="text-center lg:text-left">
+                <a href="{{ route('register') }}" class="xmas-ribbon inline-flex items-center gap-2 mb-7">
+                    <span class="text-xl">🎀</span>
+                    <span><strong>Unwrap 10% OFF:</strong> Christmas Special</span>
+                    <span class="text-xl">🎄</span>
+                </a>
+                <h1 class="text-5xl sm:text-6xl xl:text-7xl font-black !text-white mb-6 leading-[1.02] tracking-tight drop-shadow-lg lg:whitespace-nowrap">
+                    Grow Faster.<br>Verify Smarter.
+                </h1>
+                <p class="!text-white/90 text-lg sm:text-xl max-w-xl mx-auto lg:mx-0 mb-10 leading-relaxed">
+                    Unwrap instant virtual numbers and social media growth.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                    <a href="{{ route('register') }}" class="xmas-btn-red inline-flex items-center justify-center gap-2 !text-white font-bold px-8 py-4 rounded-full text-base whitespace-nowrap transition-all hover:scale-105">
+                        ✨ Claim Christmas Offer
+                    </a>
+                    <a href="{{ route('services') }}" class="inline-flex items-center justify-center gap-2 bg-white/15 hover:bg-white/25 border border-white/30 backdrop-blur !text-white font-semibold px-8 py-4 rounded-full text-base whitespace-nowrap transition-all">
+                        View All Services
+                    </a>
+                </div>
+            </div>
+            <div class="relative flex justify-center">
+                <div class="absolute inset-0 m-auto w-80 h-80 rounded-full blur-3xl" style="background:radial-gradient(circle,rgba(255,255,255,.35),transparent 70%)"></div>
+                <img src="/images/xmas/hero-gift.webp" alt="TopVerifi wallet on a phone rising out of a Christmas gift box" class="relative w-full max-w-lg xmas-float" width="713" height="569">
+            </div>
+        </div>
+    </div>
+</section>
+
+{{-- Steps (Christmas edition) --}}
+<section class="relative z-20 -mt-28 pb-16 px-4">
+    <div class="max-w-5xl mx-auto xmas-steps rounded-3xl px-6 py-8 sm:px-10">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-8">
+            @foreach([
+                ['Create Account','Sign up in minutes',['👤','⏱️','📋'],'#7c3aed'],
+                ['Fund Wallet','Add funds securely',['💳','🪙'],'#9333ea'],
+                ['Order Services','Activate numbers & boost growth',['🚀','📈'],'#dc2626'],
+            ] as $i => [$title, $desc, $icons, $color])
+            <div class="flex items-start gap-4">
+                <div class="xmas-bauble shrink-0" style="--b: {{ $color }}">
+                    <span>{{ $i + 1 }}</span>
+                </div>
+                <div>
+                    <h3 class="xmas-steps-title text-2xl font-black">{{ $title }}</h3>
+                    <p class="xmas-steps-desc text-sm mb-3">{{ $desc }}</p>
+                    <div class="flex gap-2">
+                        @foreach($icons as $ic)
+                        <span class="w-9 h-9 rounded-full bg-white shadow flex items-center justify-center text-base">{{ $ic }}</span>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
             @endforeach
         </div>
-
         {{-- Stats --}}
-        <div class="grid grid-cols-3 gap-6 mt-14 max-w-lg mx-auto">
+        <div class="grid grid-cols-3 gap-6 mt-8 pt-6 border-t border-purple-200/60 max-w-lg mx-auto">
+            @foreach([['users','Users'],['orders','Orders'],['numbers','Numbers']] as [$k,$label])
             <div class="text-center">
-                <p class="text-2xl sm:text-3xl font-black text-white stat-counter" data-target="{{ $stats['users'] }}">0+</p>
-                <p class="text-xs text-slate-500 mt-1 uppercase tracking-wider">Users</p>
+                <p class="text-2xl sm:text-3xl font-black xmas-steps-title stat-counter" data-target="{{ $stats[$k] }}">0+</p>
+                <p class="text-xs xmas-steps-desc mt-1 uppercase tracking-wider">{{ $label }}</p>
             </div>
-            <div class="text-center border-x border-slate-800">
-                <p class="text-2xl sm:text-3xl font-black text-white stat-counter" data-target="{{ $stats['orders'] }}">0+</p>
-                <p class="text-xs text-slate-500 mt-1 uppercase tracking-wider">Orders</p>
-            </div>
-            <div class="text-center">
-                <p class="text-2xl sm:text-3xl font-black text-white stat-counter" data-target="{{ $stats['numbers'] }}">0+</p>
-                <p class="text-xs text-slate-500 mt-1 uppercase tracking-wider">Numbers</p>
-            </div>
+            @endforeach
         </div>
     </div>
 </section>
@@ -226,33 +273,6 @@
                     {{ $icon }}
                 </div>
                 <h3 class="text-white font-bold mb-2">{{ $title }}</h3>
-                <p class="text-slate-400 text-sm leading-relaxed">{{ $desc }}</p>
-            </div>
-            @endforeach
-        </div>
-    </div>
-</section>
-
-{{-- How it works --}}
-<section class="py-24 bg-slate-950">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-16 reveal">
-            <p class="text-brand text-sm font-semibold uppercase tracking-wider mb-3">Quick Start</p>
-            <h2 class="text-3xl sm:text-4xl font-black text-white mb-4">Get Started in 2 Minutes</h2>
-            <p class="text-slate-400">No complex setup. No credit cards required to sign up.</p>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-8">
-            @foreach([
-                ['Create Account','Sign up for free in seconds. Verify your email and you\'re in.','M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z'],
-                ['Fund Wallet','Add funds via card, bank transfer, or USSD. Instant credit to your naira wallet.','M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z'],
-                ['Order Services','Buy virtual numbers, boost your social media, or browse digital accounts.','M13 10V3L4 14h7v7l9-11h-7z'],
-            ] as $i => [$title, $desc, $path])
-            <div class="text-center reveal">
-                <div class="w-16 h-16 rounded-2xl mx-auto mb-5 flex items-center justify-center" style="background:rgba(249,115,22,.12);border:1px solid rgba(249,115,22,.2)">
-                    <svg class="w-7 h-7 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $path }}"/></svg>
-                </div>
-                <div class="text-brand font-black text-4xl mb-2">{{ $i + 1 }}</div>
-                <h3 class="text-white font-bold text-lg mb-2">{{ $title }}</h3>
                 <p class="text-slate-400 text-sm leading-relaxed">{{ $desc }}</p>
             </div>
             @endforeach
