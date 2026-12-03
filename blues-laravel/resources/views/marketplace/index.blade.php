@@ -69,7 +69,7 @@
                 <div class="flex items-center justify-center pt-6 pb-2 px-4">
                     <div class="w-20 h-20 rounded-2xl overflow-hidden bg-slate-700 border border-slate-600 flex items-center justify-center shrink-0 shadow-lg">
                         @if($displayImage)
-                            <img src="{{ $displayImage }}" alt="{{ $listing->title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            <img src="{{ $displayImage }}" loading="lazy" decoding="async" alt="{{ $listing->title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                         @else
                             <svg class="w-9 h-9 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
                         @endif

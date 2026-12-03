@@ -132,13 +132,17 @@
 {{-- Referral Banner --}}
 @php $dashProfile = Auth::user()->profile; @endphp
 @if($dashProfile && $dashProfile->referral_code)
-<div class="bg-gradient-to-r from-brand/10 to-purple-500/10 border border-brand/20 rounded-2xl p-5 mb-6 flex flex-col sm:flex-row sm:items-center gap-4">
+<div class="bg-gradient-to-r {{ \App\Models\Setting::christmasActive() ? 'from-red-600/20 to-green-600/20 border-red-500/40' : 'from-brand/10 to-purple-500/10 border-brand/20' }} border rounded-2xl p-5 mb-6 flex flex-col sm:flex-row sm:items-center gap-4">
     <div class="flex items-center gap-3 flex-1 min-w-0">
         <div class="w-10 h-10 rounded-xl bg-brand/15 flex items-center justify-center shrink-0">
             <svg class="w-5 h-5 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
         </div>
         <div class="min-w-0">
+            @if(\App\Models\Setting::christmasActive())
+            <p class="text-white text-sm font-semibold">🎁 Share the Christmas cheer: refer friends &amp; earn bonuses</p>
+            @else
             <p class="text-white text-sm font-semibold">Refer friends &amp; earn bonuses</p>
+            @endif
             <p class="text-slate-400 text-xs mt-0.5 truncate">Your code: <span class="text-brand font-mono font-bold">{{ $dashProfile->referral_code }}</span></p>
         </div>
     </div>

@@ -74,7 +74,7 @@
         [data-theme="light"] .theme-toggle:hover { background:#e2e8f0; color:#0f172a; }
         [data-theme="light"] .theme-toggle { color: #64748b; }
     </style>
-    @if(\App\Models\Setting::get('christmas_theme_enabled', '1') !== '0') @include('partials.christmas') @endif
+    @if(\App\Models\Setting::christmasActive()) @include('partials.christmas') @endif
 </head>
 <body class="bg-slate-900 text-white min-h-screen flex">
 
@@ -208,7 +208,7 @@
         </div>
     </header>
 
-    @php $xmasOn = \App\Models\Setting::get('christmas_theme_enabled', '1') !== '0'; @endphp
+    @php $xmasOn = \App\Models\Setting::christmasActive(); @endphp
 @if($xmasOn)
 <div class="xmas-strip">🎄 <strong>Unwrap 10% OFF</strong> — TopVerifi Christmas Special 🎁 @guest <a href="{{ route('register') }}">Claim it now</a> @endguest</div>
 @endif

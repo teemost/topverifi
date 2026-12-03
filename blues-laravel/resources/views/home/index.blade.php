@@ -102,9 +102,9 @@
 {{-- Hero (Christmas edition) --}}
 <section class="xmas-hero relative overflow-hidden pt-16 pb-40 sm:pt-20">
     {{-- Floating decorations --}}
-    <img src="/images/xmas/gift.webp" alt="" aria-hidden="true" class="xmas-deco hidden sm:block" style="width:150px;top:40px;left:-40px;animation-delay:0s;transform:rotate(-14deg)">
-    <img src="/images/xmas/gift.webp" alt="" aria-hidden="true" class="xmas-deco hidden sm:block" style="width:120px;top:330px;left:-20px;animation-delay:1.2s;filter:blur(1px)">
-    <img src="/images/xmas/gift.webp" alt="" aria-hidden="true" class="xmas-deco hidden lg:block" style="width:120px;top:70px;right:-20px;animation-delay:.6s;transform:rotate(12deg)">
+    <img src="/images/xmas/gift.webp" alt="" aria-hidden="true" decoding="async" class="xmas-deco hidden sm:block" style="width:150px;top:40px;left:-40px;animation-delay:0s;transform:rotate(-14deg)">
+    <img src="/images/xmas/gift.webp" alt="" aria-hidden="true" decoding="async" class="xmas-deco hidden sm:block" style="width:120px;top:330px;left:-20px;animation-delay:1.2s;filter:blur(1px)">
+    <img src="/images/xmas/gift.webp" alt="" aria-hidden="true" decoding="async" class="xmas-deco hidden lg:block" style="width:120px;top:70px;right:-20px;animation-delay:.6s;transform:rotate(12deg)">
     <span class="xmas-ornament hidden lg:block" style="top:300px;right:20px;"></span>
     <span class="xmas-sparkle" style="top:250px;left:9%;">✦</span>
     <span class="xmas-sparkle" style="top:360px;left:7%;font-size:2.2rem;color:#facc15">✦</span>
@@ -126,6 +126,32 @@
                 <p class="!text-white/90 text-lg sm:text-xl max-w-xl mx-auto lg:mx-0 mb-10 leading-relaxed">
                     Unwrap instant virtual numbers and social media growth.
                 </p>
+                <div id="xmas-countdown" class="hidden mb-8 items-center gap-3 bg-white/15 border border-white/30 backdrop-blur rounded-2xl px-5 py-3 !text-white w-fit mx-auto lg:mx-0" aria-live="polite">
+                    <span class="text-2xl">🎅</span>
+                    <span class="text-sm font-semibold uppercase tracking-wider opacity-90" id="xmas-cd-label">Christmas in</span>
+                    <span class="font-black text-xl tabular-nums" id="xmas-cd-time"></span>
+                </div>
+                <script>
+                (function () {
+                    var box = document.getElementById('xmas-countdown'), t = document.getElementById('xmas-cd-time'), l = document.getElementById('xmas-cd-label');
+                    function show() { box.classList.remove('hidden'); box.classList.add('flex'); }
+                    function tick() {
+                        var now = new Date(), y = now.getUTCFullYear();
+                        var target = Date.UTC(y, 11, 24, 23, 0, 0); // Dec 25 00:00 Lagos (UTC+1)
+                        var diff = target - now.getTime();
+                        if (diff <= 0) {
+                            if (diff > -86400000) { l.textContent = ''; t.textContent = 'Merry Christmas! 🎄'; show(); }
+                            else { box.classList.add('hidden'); box.classList.remove('flex'); }
+                            return;
+                        }
+                        var s = Math.floor(diff / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
+                        function p(n) { return n < 10 ? '0' + n : n; }
+                        t.textContent = d + 'd ' + p(h) + 'h ' + p(m) + 'm ' + p(sec) + 's';
+                        show();
+                    }
+                    tick(); setInterval(tick, 1000);
+                })();
+                </script>
                 <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
                     <a href="{{ route('register') }}" class="xmas-btn-red inline-flex items-center justify-center gap-2 !text-white font-bold px-8 py-4 rounded-full text-base whitespace-nowrap transition-all hover:scale-105">
                         ✨ Claim Christmas Offer
@@ -137,7 +163,7 @@
             </div>
             <div class="relative flex justify-center">
                 <div class="absolute inset-0 m-auto w-80 h-80 rounded-full blur-3xl" style="background:radial-gradient(circle,rgba(255,255,255,.35),transparent 70%)"></div>
-                <img src="/images/xmas/hero-gift.webp" alt="TopVerifi wallet on a phone rising out of a Christmas gift box" class="relative w-full max-w-lg xmas-float" width="713" height="569">
+                <img src="/images/xmas/hero-gift.webp" fetchpriority="high" decoding="async" alt="TopVerifi wallet on a phone rising out of a Christmas gift box" class="relative w-full max-w-lg xmas-float" width="713" height="569">
             </div>
         </div>
     </div>

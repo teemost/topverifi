@@ -26,7 +26,7 @@
     <meta property="og:title"       content="@yield('og_title', 'TopVerifi — Virtual Numbers & Social Media Boosting')">
     <meta property="og:description" content="@yield('og_description', 'Get virtual phone numbers for SMS verification and grow your social media with premium boosting services — all from your TopVerifi wallet.')">
     <meta property="og:url"         content="@yield('canonical', url()->current())">
-    <meta property="og:image"       content="@yield('og_image', url('/og-image.png'))">
+    <meta property="og:image"       content="@yield('og_image', \App\Models\Setting::christmasActive() ? url('/images/xmas/og-christmas.png') : url('/og-image.png'))">
     <meta property="og:image:width"  content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt"    content="TopVerifi — Virtual Numbers & Social Media Boosting">
@@ -126,11 +126,11 @@
         [data-theme="light"] .theme-toggle:hover { background:#e2e8f0; color:#0f172a; }
         [data-theme="light"] .theme-toggle { color: #64748b; }
     </style>
-    @if(\App\Models\Setting::get('christmas_theme_enabled', '1') !== '0') @include('partials.christmas') @endif
+    @if(\App\Models\Setting::christmasActive()) @include('partials.christmas') @endif
     @stack('head')
 </head>
 <body class="bg-slate-900 text-white min-h-screen flex flex-col">
-@php $xmasOn = \App\Models\Setting::get('christmas_theme_enabled', '1') !== '0'; @endphp
+@php $xmasOn = \App\Models\Setting::christmasActive(); @endphp
 @if($xmasOn)
 <div class="xmas-strip">🎄 <strong>Unwrap 10% OFF</strong> — TopVerifi Christmas Special 🎁 @guest <a href="{{ route('register') }}">Claim it now</a> @endguest</div>
 @endif
