@@ -20,13 +20,13 @@ class XmasEmailService
     public const TZ = 'Africa/Lagos';
 
     private const SUBJECTS = [
-        '🎄 {pct}% OFF everything at {site}, applied automatically',
-        '🎁 Your Christmas discount is waiting: {pct}% off every purchase',
-        '⏳ {days} left to save {pct}% at {site}',
-        '❄️ {pct}% OFF at {site} this Christmas',
-        '🎅 Merry Christmas: {pct}% off every purchase',
-        '✨ Don\'t miss {pct}% OFF before the sale ends',
-        '🔔 Reminder: {pct}% off every purchase at {site}',
+        'Your {pct}% off at {site} runs until January 6',
+        'A small Christmas thank-you from {site}',
+        'Christmas at {site}: {pct}% off every order',
+        'Quick reminder: {pct}% off every {site} order',
+        'Still on at {site}: {pct}% off until January 6',
+        'Your Christmas {pct}% off is still active',
+        '{pct}% off at {site} for the holidays',
     ];
 
     /** Popular services and their prices (old and discounted), cached per day. */
@@ -121,9 +121,10 @@ class XmasEmailService
         $to          = $overrideEmail ?: $user->email;
 
         $plain = "Hi " . ($user->name ?: 'there') . ",\n\n"
-               . "Enjoy " . self::pctLabel() . "% off every purchase on {$siteName} until January 6. It's applied automatically at checkout.\n\n"
-               . "Shop now: " . route('dashboard.virtual-numbers') . "\n\n"
-               . "Unsubscribe: {$unsub}\n";
+               . "Thanks for using {$siteName} this year. As a Christmas thank-you, every purchase on your account is " . self::pctLabel() . "% off until January 6. The discount is applied automatically at checkout.\n\n"
+               . "Go to your dashboard: " . route('dashboard.virtual-numbers') . "\n\n"
+               . "Merry Christmas,\nThe {$siteName} team\n\n"
+               . "You're receiving this because you have an account at {$siteName}. Unsubscribe: {$unsub}\n";
         $replyTo = Setting::get('support_email', '') ?: $fromAddress;
 
         Mail::send(['html' => new \Illuminate\Support\HtmlString($html), 'raw' => $plain], [], function ($msg) use ($to, $user, $subject, $fromAddress, $fromName, $unsub, $replyTo) {
