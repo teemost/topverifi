@@ -103,7 +103,7 @@ class XmasEmailService
             'pct'         => self::pctLabel(),
             'pctNum'      => $pctNum,
             'daysLeft'    => self::daysLeftLabel(),
-            'services'    => self::popularServices(),
+            'services'    => [],
             'shopUrl'     => route('dashboard.virtual-numbers'),
             'boostUrl'    => route('dashboard.boosting'),
             'unsubscribe' => self::unsubscribeUrl($user),

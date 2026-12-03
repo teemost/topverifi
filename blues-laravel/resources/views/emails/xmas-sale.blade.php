@@ -17,20 +17,11 @@
     <div style="padding:26px 28px 8px;">
       <p style="color:#e2e8f0;font-size:15px;line-height:1.6;margin:0 0 14px;">Hi {{ $name }},</p>
       <p style="color:#cbd5e1;font-size:15px;line-height:1.6;margin:0 0 18px;">Every virtual number and boosting order is {{ $pct }}% cheaper right now. <strong style="color:#fde68a;">{{ $daysLeft === 'Last day' ? 'Today is the last day' : $daysLeft . ' left' }}</strong> before the sale ends on January 6.</p>
-      @if(!empty($services))
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 20px;">
-        @foreach($services as $s)
-        @php($new = round($s['old'] * (1 - $pctNum / 100), 2))
-        <tr>
-          <td style="padding:10px 0;border-bottom:1px solid #1f3358;color:#f1f5f9;font-size:14px;">{{ $s['name'] }} number</td>
-          <td style="padding:10px 0;border-bottom:1px solid #1f3358;text-align:right;font-size:14px;white-space:nowrap;">
-            <span style="color:#64748b;text-decoration:line-through;margin-right:6px;">from ₦{{ number_format($s['old']) }}</span>
-            <span style="color:#4ade80;font-weight:700;">₦{{ number_format($new) }}</span>
-          </td>
-        </tr>
-        @endforeach
+        <tr><td style="padding:9px 0;border-bottom:1px solid #1f3358;color:#f1f5f9;font-size:14px;">📱 WhatsApp, Telegram, Google &amp; 100+ more numbers</td></tr>
+        <tr><td style="padding:9px 0;border-bottom:1px solid #1f3358;color:#f1f5f9;font-size:14px;">🚀 Followers, likes &amp; views for every platform</td></tr>
+        <tr><td style="padding:9px 0;color:#4ade80;font-size:14px;font-weight:700;">✔ {{ $pct }}% off taken off automatically at checkout</td></tr>
       </table>
-      @endif
       <div style="text-align:center;margin:6px 0 10px;">
         <a href="{{ $shopUrl }}" style="display:inline-block;background:#16a34a;color:#ffffff;text-decoration:none;font-weight:700;font-size:15px;padding:13px 30px;border-radius:10px;">Shop now</a>
       </div>
