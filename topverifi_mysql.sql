@@ -4,9 +4,8 @@
 -- Compatible with: MySQL 5.7+ / MariaDB 10.3+
 -- Generated: 2026-05-27
 -- ============================================================
--- After import, log in to admin panel at /adminlogin
---   Email:    admin@blues.com
---   Password: admin123
+-- After import, set the admin email and a bcrypt password hash in the
+-- admins_users INSERT below (e.g. php -r "echo password_hash('NEW_PASSWORD', PASSWORD_BCRYPT);")
 -- ============================================================
 
 SET FOREIGN_KEY_CHECKS = 0;
@@ -186,9 +185,9 @@ CREATE TABLE IF NOT EXISTS `admins_users` (
   UNIQUE KEY `admins_users_email_unique` (`email`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Default admin account: admin@blues.com / admin123
+-- Admin account: replace the placeholders before importing
 INSERT INTO `admins_users` (`email`, `password_hash`, `display_name`, `role`, `is_active`, `created_at`, `updated_at`)
-VALUES ('admin@blues.com', '$2y$12$JuNQP18xCqk6zK5hkHTXm.1yy9ulDQ/VVLAVFcz.Gr6iiBjf5.fOu', 'Super Admin', 'admin', 1, NOW(), NOW());
+VALUES ('admin@example.com', 'REPLACE_WITH_BCRYPT_HASH', 'Super Admin', 'admin', 1, NOW(), NOW());
 
 -- ============================================================
 -- SETTINGS

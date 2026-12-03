@@ -945,7 +945,7 @@ COPY public.admin_audit_log (id, admin_id, action, target_type, target_id, detai
 --
 
 COPY public.admins_users (id, email, password_hash, display_name, avatar_url, is_active, last_login, created_at, updated_at, role) FROM stdin;
-2	admin@blues.com	$2y$12$sRCnxa9IjcJ5zFflaQw8qOiODW4HxFXSpz34TpSAv/f2zMNiOhaJS	Super Admin	\N	t	2026-05-24 02:16:08	2026-05-23 21:24:08	2026-05-24 02:16:08	admin
+2	admin@example.com	REPLACE_WITH_BCRYPT_HASH	Super Admin	\N	t	2026-05-24 02:16:08	2026-05-23 21:24:08	2026-05-24 02:16:08	admin
 \.
 
 
