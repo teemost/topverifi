@@ -194,11 +194,17 @@
                 <div>
                     <label class="block text-xs text-slate-400 mb-1.5">Mail Driver</label>
                     <select name="mail_mailer" class="w-full bg-slate-900 border border-slate-600 text-white text-sm rounded-lg px-3 py-2 focus:outline-none focus:border-brand">
+                        <option value="brevo"   {{ $settings['mail_mailer'] === 'brevo'   ? 'selected' : '' }}>Brevo API (recommended)</option>
                         <option value="smtp"    {{ $settings['mail_mailer'] === 'smtp'    ? 'selected' : '' }}>SMTP</option>
                         <option value="log"     {{ $settings['mail_mailer'] === 'log'     ? 'selected' : '' }}>Log (testing only)</option>
                         <option value="sendmail"{{ $settings['mail_mailer'] === 'sendmail'? 'selected' : '' }}>Sendmail</option>
                     </select>
-                    <p class="text-xs text-slate-500 mt-1">Use SMTP for real delivery; Log to write emails to the log file instead.</p>
+                    <p class="text-xs text-slate-500 mt-1">Brevo API sends over HTTPS (works even when the host blocks SMTP). Log writes emails to the log file instead.</p>
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1.5">Brevo API key</label>
+                    <input type="password" name="brevo_api_key" value="{{ $settings['brevo_api_key'] }}" autocomplete="off" class="w-full bg-slate-900 border border-slate-600 text-white text-sm rounded-lg px-3 py-2 focus:outline-none focus:border-brand" placeholder="xkeysib-...">
+                    <p class="text-xs text-slate-500 mt-1">Used only when Mailer is Brevo API.</p>
                 </div>
                 <div>
                     <label class="block text-xs text-slate-400 mb-1.5">Encryption</label>

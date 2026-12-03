@@ -7,6 +7,8 @@ use App\Models\Setting;
 use App\Models\Listing;
 use App\Observers\ListingObserver;
 use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\Transport\BrevoApiTransport;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -18,6 +20,11 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Listing::observe(ListingObserver::class);
+
+        Mail::extend('brevo', function () {
+            return new BrevoApiTransport((string) Setting::get('brevo_api_key', ''));
+        });
+        Config::set('mail.mailers.brevo', ['transport' => 'brevo']);
 
         try {
             $mailer = Setting::get('mail_mailer', '');
