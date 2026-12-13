@@ -28,10 +28,16 @@ class RegisterController extends Controller
         session()->forget('signup_captcha');
 
         $request->validate([
-            'name'     => 'required|string|max:100',
-            'email'    => 'required|email|unique:users,email',
-            'password' => 'required|string|min:8|confirmed',
+            'first_name' => ['required', 'string', 'min:2', 'max:50', "regex:/^[\pL\s.'-]+$/u"],
+            'last_name'  => ['required', 'string', 'min:2', 'max:50', "regex:/^[\pL\s.'-]+$/u"],
+            'email'      => 'required|email|unique:users,email',
+            'password'   => 'required|string|min:8|confirmed',
+        ], [
+            'first_name.regex' => 'First name can only contain letters.',
+            'last_name.regex'  => 'Last name can only contain letters.',
         ]);
+
+        $fullName = trim($request->first_name) . ' ' . trim($request->last_name);
 
         $referrerId   = null;
         $referralCode = session('referral_code');
@@ -43,7 +49,7 @@ class RegisterController extends Controller
         }
 
         $user = User::create([
-            'name'                => $request->name,
+            'name'                => $fullName,
             'email'               => $request->email,
             'password'            => Hash::make($request->password),
             'email_notifications' => true,
@@ -57,7 +63,7 @@ class RegisterController extends Controller
 
         Profile::create([
             'user_id'       => $user->id,
-            'display_name'  => $request->name,
+            'display_name'  => $fullName,
             'referral_code' => strtoupper(Str::random(8)),
         ]);
 

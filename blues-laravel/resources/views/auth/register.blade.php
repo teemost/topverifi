@@ -15,12 +15,21 @@
         <div class="bg-slate-800 border border-slate-700 rounded-2xl p-8">
             <form method="POST" action="{{ route('register.post') }}" class="space-y-5">
                 @csrf
-                <div>
-                    <label class="block text-sm font-medium text-slate-300 mb-1.5">Full Name</label>
-                    <input type="text" name="name" value="{{ old('name') }}" required autofocus
-                        class="w-full bg-slate-900 border border-slate-600 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-brand text-sm @error('name') border-red-500 @enderror"
-                        placeholder="Your full name">
-                    @error('name')<p class="text-red-400 text-xs mt-1">{{ $message }}</p>@enderror
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300 mb-1.5">First Name</label>
+                        <input type="text" name="first_name" value="{{ old('first_name') }}" required autofocus autocomplete="given-name"
+                            class="w-full bg-slate-900 border border-slate-600 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-brand text-sm @error('first_name') border-red-500 @enderror"
+                            placeholder="First name">
+                        @error('first_name')<p class="text-red-400 text-xs mt-1">{{ $message }}</p>@enderror
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300 mb-1.5">Last Name</label>
+                        <input type="text" name="last_name" value="{{ old('last_name') }}" required autocomplete="family-name"
+                            class="w-full bg-slate-900 border border-slate-600 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-brand text-sm @error('last_name') border-red-500 @enderror"
+                            placeholder="Last name">
+                        @error('last_name')<p class="text-red-400 text-xs mt-1">{{ $message }}</p>@enderror
+                    </div>
                 </div>
 
                 <div>
