@@ -12,11 +12,21 @@ class RegisterController extends Controller
     public function show()
     {
         if (Auth::check()) return redirect()->route('dashboard.index');
-        return view('auth.register');
+        $captchaA = random_int(1, 9);
+        $captchaB = random_int(1, 9);
+        session(['signup_captcha' => $captchaA + $captchaB]);
+
+        return view('auth.register', ['captchaQuestion' => $captchaA . ' + ' . $captchaB]);
     }
 
     public function register(Request $request)
     {
+        if ($request->filled('website') || (int) $request->input('captcha_answer') !== (int) session('signup_captcha')) {
+            session()->forget('signup_captcha');
+            return back()->withInput($request->except('password', 'password_confirmation', 'captcha_answer', 'website'))->withErrors(['captcha_answer' => 'Incorrect answer. Please solve the sum to continue.']);
+        }
+        session()->forget('signup_captcha');
+
         $request->validate([
             'name'     => 'required|string|max:100',
             'email'    => 'required|email|unique:users,email',

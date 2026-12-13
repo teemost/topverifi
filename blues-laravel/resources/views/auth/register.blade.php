@@ -48,6 +48,17 @@
 
                 <p class="text-xs text-slate-500">By registering, you agree to our <a href="{{ route('terms') }}" class="text-brand hover:underline">Terms of Service</a> and <a href="{{ route('privacy') }}" class="text-brand hover:underline">Privacy Policy</a>.</p>
 
+                <div style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
+                    <label for="website">Leave this field empty</label>
+                    <input type="text" name="website" id="website" tabindex="-1" autocomplete="off" value="">
+                </div>
+
+                <div>
+                    <label for="captcha_answer" class="block text-sm font-medium text-slate-300 mb-1.5">What is {{ $captchaQuestion ?? '' }}?</label>
+                    <input type="number" name="captcha_answer" id="captcha_answer" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-brand text-sm @error('captcha_answer') border-red-500 @enderror" inputmode="numeric" required placeholder="Answer">
+                    @error('captcha_answer')<p style="color:#dc2626;font-size:13px;margin-top:4px;">{{ $message }}</p>@enderror
+                </div>
+
                 <button type="submit" class="w-full bg-brand hover:bg-brand-dark text-white font-bold py-3 rounded-xl transition-colors text-sm">
                     Create Account
                 </button>
